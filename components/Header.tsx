@@ -14,7 +14,7 @@ const Header = () => {
                     href="/"
                 >
                     <Image
-                        src="logo.svg"
+                        src="/logo.svg"
                         alt="Coinpluse logo"
                         width={132}
                         height={40}
