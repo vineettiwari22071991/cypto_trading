@@ -4,6 +4,7 @@ import Link from "next/link";
 import DataTable from "../DataTable";
 import { TrendingDown, TrendingUp } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { TrendingCoinsFallback } from "./fallback";
 
 
 const columns: DataTableColumn<TrendingCoin>[] = [
@@ -30,13 +31,13 @@ const columns: DataTableColumn<TrendingCoin>[] = [
         cellClassName: 'name-cell',
         cell: (coin) => {
             const item = coin.item;
-            const isTredingUp = item.data.price_change_percentage_24h.usd > 0
+            const isTrendingUp = item.data.price_change_percentage_24h.usd > 0
             return (
-                <div className={cn('price-change', isTredingUp ?
+                <div className={cn('price-change', isTrendingUp ?
                     'text-green-500' : 'text-red-500'
                 )}>
                     <p>
-                        {isTredingUp ? (
+                        {isTrendingUp ? (
                             <TrendingUp width={16} height={16} />
                         ) : <TrendingDown width={16} height={16} />}
                     </p>
@@ -53,16 +54,21 @@ const columns: DataTableColumn<TrendingCoin>[] = [
     }
 ]
 const TrendingCoin = async () => {
-    const trendingCoins = await fetcher<{ coins: TrendingCoin[] }>(
-        'search/trending', undefined, 300
-    )
+    let trendingCoins
+    try {
+        trendingCoins = await fetcher<{ coins: TrendingCoin[] }>(
+            'search/trending', undefined, 300
+        )
 
+    } catch (error) {
+      console.log('Error fecthing trending coins')  
+      return<TrendingCoinsFallback/>
+    }
     return (
         <div id="trending-coins">
             <h4>Trending Coins</h4>
-            <div id="trending-coins">
                 <DataTable
-                    data={trendingCoins.coins.slice(0,6) || []}
+                    data={(trendingCoins.coins?? []).slice(0,6)}
                     columns={columns}
                     rowKey={(coin) => coin.item.id}
                     tableClassName="trending-coins-table"
@@ -70,7 +76,6 @@ const TrendingCoin = async () => {
                     bodyCellClassName="py-2!"
                 />
 
-            </div>
         </div>
     )
 }

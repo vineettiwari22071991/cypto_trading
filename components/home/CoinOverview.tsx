@@ -1,13 +1,21 @@
 import { fetcher } from "@/lib/coingecko.actions"
 import { formatCurrency } from "@/lib/utils"
 import Image from "next/image"
+import { CoinOverviewFallback } from "./fallback"
 
 const CoinOverview = async () => {
+    let coin
 
-    const coin = await fetcher<CoinDetailsData>(
-        'coins/bitcoin', {
-        dex_pari_format: 'symbol'
-    })
+    try {
+        coin = await fetcher<CoinDetailsData>(
+            'coins/bitcoin', {
+            dex_pair_format: 'symbol'
+        })
+    } catch (error) {
+        console.log("Error fecthing Coin info by ID")
+        return <CoinOverviewFallback />
+    }
+
 
     return (
         <div id="coin-overview">
