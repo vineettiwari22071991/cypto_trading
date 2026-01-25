@@ -31,7 +31,7 @@ const columns: DataTableColumn<TrendingCoin>[] = [
         cellClassName: 'name-cell',
         cell: (coin) => {
             const item = coin.item;
-            const isTrendingUp = item.data.price_change_percentage_24h.usd > 0
+            const isTrendingUp = (item.data?.price_change_percentage_24h?.usd ?? 0) > 0
             return (
                 <div className={cn('price-change', isTrendingUp ?
                     'text-green-500' : 'text-red-500'
@@ -49,8 +49,8 @@ const columns: DataTableColumn<TrendingCoin>[] = [
     {
         header: 'Price',
         cellClassName: 'price-cell',
-        cell: (coin) =>
-            `$${coin.item.data.price.toLocaleString()}`
+        cell: (coin) =>`${(coin.item.data?.price ?? 0).toLocaleString()}`
+            
     }
 ]
 const TrendingCoin = async () => {
@@ -61,7 +61,7 @@ const TrendingCoin = async () => {
         )
 
     } catch (error) {
-      console.log('Error fecthing trending coins')  
+      console.log('Error fetching trending coins')  
       return<TrendingCoinsFallback/>
     }
     return (
