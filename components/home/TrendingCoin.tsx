@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import DataTable from "../DataTable";
 import { TrendingDown, TrendingUp } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, formatPercentage } from "@/lib/utils";
 import { TrendingCoinsFallback } from "./fallback";
 
 
@@ -36,12 +36,14 @@ const columns: DataTableColumn<TrendingCoin>[] = [
                 <div className={cn('price-change', isTrendingUp ?
                     'text-green-500' : 'text-red-500'
                 )}>
-                    <p>
+
+                    <p className="flex items-center">
+                        {formatPercentage(item.data.price_change_percentage_24h.usd)}
                         {isTrendingUp ? (
                             <TrendingUp width={16} height={16} />
                         ) : <TrendingDown width={16} height={16} />}
                     </p>
-
+                        
                 </div>
             )
         }
